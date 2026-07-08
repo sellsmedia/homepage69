@@ -1,0 +1,48 @@
+export interface PitchInput {
+  prospectName: string;
+  prospectTitle: string;
+  companyName: string;
+  companyDescription: string;
+  outreachGoal: string;
+  pitchStyle: string;
+}
+
+export interface GeneratedPitch {
+  subjectOptions: string[];
+  emailBody: string;
+  strategicJustification: string;
+}
+
+export interface PresetProspect {
+  name: string;
+  title: string;
+  company: string;
+  description: string;
+  goal: string;
+  style: string;
+  label: string;
+}
+
+export interface MeetingBooking {
+  name: string;
+  email: string;
+  company: string;
+  date: string;
+  time: string;
+  notes?: string;
+}
+
+export interface BusinessLead {
+  id: string;
+  name: string;
+  category: string;
+  city: string;
+  rating: number;
+  reviews: number;
+  hasWebsite: boolean;
+  phone: string;
+  email: string;
+  address: string;
+  unlocked: boolean;
+}
+

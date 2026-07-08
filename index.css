@@ -1,0 +1,267 @@
+import React from "react";
+import { motion } from "motion/react";
+
+interface HeroProps {
+  onOpenBooking: () => void;
+}
+
+// Staggered container and word variants for the main heading
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const wordVariants = {
+  hidden: { opacity: 0, y: 15 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.45,
+      ease: [0.215, 0.61, 0.355, 1],
+    },
+  },
+};
+
+// Staggered container and word variants for the subheading
+const subheadingContainerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.02,
+      delayChildren: 0.8, // starts slightly after the heading begins revealing
+    },
+  },
+};
+
+const subheadingWordVariants = {
+  hidden: { opacity: 0, y: 8 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.35,
+      ease: [0.215, 0.61, 0.355, 1],
+    },
+  },
+};
+
+const headingWords = [
+  { text: "Find", className: "" },
+  { text: "No-Website", className: "bg-gradient-to-r from-[#FF5E3A] via-[#E11D48] to-[#EA580C] bg-clip-text text-transparent font-black drop-shadow-[0_2px_8px_rgba(255,94,58,0.12)]" },
+  { text: "Businesses.", className: "" },
+  { text: "break", isBreak: true },
+  { text: "Close", className: "" },
+  { text: "High-Ticket", className: "" },
+  { text: "Web", className: "" },
+  { text: "Design", className: "" },
+  { text: "Deals.", className: "" },
+];
+
+const subheadingText = "BreakLead discovers verified local businesses without websites using smart search. Filter prospective clients by country, city, and category, unlock only the leads you need, and pitch to close high-ticket clients. No manual searching required.";
+const subheadingWords = subheadingText.split(" ");
+
+function WavyLinesBackground() {
+  const linePositions = [0, 12, 24, 36, 48, 60, 72, 84, 96, 108, 120, 132, 144, 156, 168, 180, 192];
+  
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
+      <motion.div
+        className="absolute w-[170%] h-[240%] -left-[35%] -top-[70%]"
+        style={{
+          transform: "rotate(-18deg)",
+          transformOrigin: "center center",
+        }}
+        animate={{ y: [0, "-40%"] }}
+        transition={{
+          duration: 45, // extremely slow, soothing upward movement
+          repeat: Infinity,
+          ease: "linear",
+        }}
+      >
+        {linePositions.map((pos, idx) => {
+          // Alternative stroke widths and opacities for depth
+          const strokeWidth = idx % 3 === 0 ? "1.5" : idx % 3 === 1 ? "0.9" : "1.2";
+          const opacityClass = idx % 2 === 0 ? "text-black/[0.045]" : "text-black/[0.07]";
+          const swayX = idx % 2 === 0 ? ["-6%", "6%", "-6%"] : ["6%", "-6%", "6%"];
+          const swayDuration = 12 + (idx % 4) * 3.5; // gorgeous slow sways
+          
+          return (
+            <div
+              key={idx}
+              className="absolute left-0 right-0 h-[100px]"
+              style={{ top: `${pos}%` }}
+            >
+              <motion.svg
+                className={`w-[140%] -left-[20%] relative h-full ${opacityClass}`}
+                viewBox="0 0 1440 100"
+                preserveAspectRatio="none"
+                animate={{ x: swayX }}
+                transition={{
+                  duration: swayDuration,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
+                <path
+                  d="M 0,50 C 240,15 480,85 720,50 C 960,15 1200,85 1440,50"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={strokeWidth}
+                />
+              </motion.svg>
+            </div>
+          );
+        })}
+      </motion.div>
+    </div>
+  );
+}
+
+export default function Hero({ onOpenBooking }: HeroProps) {
+  return (
+    <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center bg-[#F8F8F8] py-20 lg:py-28 overflow-hidden border-b border-[#E5E7EB]">
+      
+      {/* Flowing background design */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] rounded-full bg-gradient-to-tr from-[#0B5C8F]/8 to-transparent blur-[120px]" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-gradient-to-br from-[#0B5C8F]/5 to-transparent blur-[100px]" />
+        <div className="absolute top-[30%] right-[10%] w-[40%] h-[40%] rounded-full bg-[#0B5C8F]/5 blur-[130px]" />
+        
+        {/* Animated rising wavy lines */}
+        <WavyLinesBackground />
+      </div>
+
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center space-y-10">
+        
+        {/* Giant Core Typography Heading */}
+        <div className="space-y-6 max-w-4xl mx-auto">
+          <motion.h1
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.08] text-[#111111] tracking-tighter"
+          >
+            {headingWords.map((word, idx) => {
+              if (word.isBreak) {
+                return <br key={idx} className="sm:hidden" />;
+              }
+              return (
+                <motion.span
+                  key={idx}
+                  variants={wordVariants}
+                  className={`inline-block mr-[0.25em] last:mr-0 ${word.className || ""}`}
+                >
+                  {word.text}
+                </motion.span>
+              );
+            })}
+          </motion.h1>
+
+          {/* Precise Subheading */}
+          <motion.p
+            variants={subheadingContainerVariants}
+            initial="hidden"
+            animate="visible"
+            className="text-sm sm:text-base md:text-lg text-[#6B7280] max-w-2xl mx-auto font-medium leading-relaxed font-sans"
+          >
+            {subheadingWords.map((word, idx) => (
+              <motion.span
+                key={idx}
+                variants={subheadingWordVariants}
+                className="inline-block mr-[0.25em] last:mr-0"
+              >
+                {word}
+              </motion.span>
+            ))}
+          </motion.p>
+        </div>
+
+        {/* Interactive CTAs */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="flex flex-wrap items-center justify-center gap-4"
+        >
+          <button
+            onClick={onOpenBooking}
+            className="rounded-xl bg-[#111111] hover:bg-[#000000] text-[#FFFFFF] px-8 py-4.5 text-xs font-bold uppercase tracking-wider shadow-md transition-all active:scale-95 cursor-pointer"
+            id="hero-get-started-free-btn"
+          >
+            <span>Get Started Free</span>
+          </button>
+        </motion.div>
+
+        {/* Trust & Spec Badges in a Row */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="flex flex-wrap justify-center gap-4 sm:gap-6 pt-8 border-t border-[#E5E7EB] max-w-4xl mx-auto"
+        >
+          <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl px-5 py-3 shadow-xs">
+            <div className="text-center">
+              <div className="text-[10px] font-black uppercase tracking-wider text-[#0B5C8F]">Verified</div>
+              <div className="text-[11px] font-bold text-[#111111] mt-0.5">100% Active Leads</div>
+            </div>
+          </div>
+
+          <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl px-5 py-3 shadow-xs">
+            <div className="text-center">
+              <div className="text-[10px] font-black uppercase tracking-wider text-green-600">Global</div>
+              <div className="text-[11px] font-bold text-[#111111] mt-0.5">Live On-Demand Search</div>
+            </div>
+          </div>
+
+          <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl px-5 py-3 shadow-xs">
+            <div className="text-center">
+              <div className="text-[10px] font-black uppercase tracking-wider text-slate-600">Pricing</div>
+              <div className="text-[11px] font-bold text-[#111111] mt-0.5">Pay-Per-Unlock model</div>
+            </div>
+          </div>
+
+          <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl px-5 py-3 shadow-xs">
+            <div className="text-center">
+              <div className="text-[10px] font-black uppercase tracking-wider text-indigo-600">Database</div>
+              <div className="text-[11px] font-bold text-[#111111] mt-0.5">10,000+ Active Leads</div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Premium Floating Trust Signals / Quick Metrics */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.7, delay: 0.5 }}
+          className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 max-w-xl mx-auto text-center"
+        >
+          <div className="flex flex-col">
+            <span className="text-2xl font-black text-[#111111] tracking-tight">10K+</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280]">Live Leads</span>
+          </div>
+          <div className="flex flex-col">
+            <span className="text-2xl font-black text-[#111111] tracking-tight">Global</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280]">All Over The World</span>
+          </div>
+          <div className="flex flex-col">
+            <span className="text-2xl font-black text-[#111111] tracking-tight">4.8 / 5</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280]">User Rating</span>
+          </div>
+          <div className="flex flex-col">
+            <span className="text-2xl font-black text-[#111111] tracking-tight">100%</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280]">Verified</span>
+          </div>
+        </motion.div>
+
+      </div>
+    </section>
+  );
+}
